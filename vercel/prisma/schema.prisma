@@ -1,0 +1,35 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  name      String?
+  password  String
+  role      Role     @default(CUSTOMER)
+  createdAt DateTime @default(now())
+  orders    Order[]
+}
+model Order {
+  id         Int      @id @default(autoincrement())
+  customer   User     @relation(fields: [customerId], references: [id])
+  customerId Int
+  items      String
+  status     OrderStatus @default(PENDING)
+  createdAt  DateTime @default(now())
+}
+enum Role {
+  ADMIN
+  KITCHEN
+  CUSTOMER
+}
+enum OrderStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
